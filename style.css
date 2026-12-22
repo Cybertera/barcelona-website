@@ -35,3 +35,25 @@ footer {
     background-color: #004D98;
     padding: 15px;
 }
+nav a {
+    color: blue;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: red;
+    text-decoration: underline;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    border: none;
+    padding: 10px;
+}
+section {
+    background-color: lightblue;
+    border: 2px solid navy;
+    border-radius: 12px;
+    padding: 20px;
+}
