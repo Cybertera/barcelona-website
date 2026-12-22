@@ -256,3 +256,6 @@ img {
         transition-duration: 0.01ms;
     }
 }
+box-shadow: 3px 3px 10px gray;
+opacity: 0.9;
+text-shadow: 2px 2px 4px gray;
