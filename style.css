@@ -1,27 +1,40 @@
 
+:root {
+    --primary-color: #A50044;
+    --secondary-color: #004D98;
+    --background-color: #f4f4f4;
+    --text-color: #333333;
+    --spacing: 20px;
+}
 
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f4f4;
-    color: #333333;
+    background-color: var(--background-color);
+    color: var(--text-color);
     font-size: 16px;
     line-height: 1.6;
+    margin: 0;
+    padding: 0;
 }
 
 h1 {
-    color: #A50044;
+    color: var(--primary-color);
     text-align: center;
     font-size: 2.5rem;
+    text-shadow: 2px 2px 4px gray;
 }
 
 h2 {
-    color: #004D98;
+    color: var(--secondary-color);
     font-size: 1.8rem;
 }
 
 h3 {
-    color: #A50044;
+    color: var(--primary-color);
 }
 
 p {
@@ -29,31 +42,217 @@ p {
     line-height: 1.6;
 }
 
-footer {
-    text-align: center;
-    color: #ffffff;
-    background-color: #004D98;
-    padding: 15px;
+header {
+    background-color: rgba(0, 77, 152, 0.1);
+    padding: 1rem;
+    position: relative;
 }
+
+nav {
+    background-color: var(--secondary-color);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
 nav a {
-    color: blue;
+    color: white;
     text-decoration: none;
+    padding: 10px 15px;
+    display: inline-block;
+    transition: color 0.3s ease;
 }
 
 nav a:hover {
-    color: red;
+    color: #FFD700;
     text-decoration: underline;
 }
 
-button {
-    background-color: blue;
-    color: white;
-    border: none;
-    padding: 10px;
+nav a:focus {
+    outline: 2px solid white;
 }
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing);
+    padding: var(--spacing);
+}
+
 section {
     background-color: lightblue;
     border: 2px solid navy;
     border-radius: 12px;
+    padding: var(--spacing);
+    margin: 10px;
+    box-shadow: 3px 3px 10px gray;
+    position: relative;
+    overflow: hidden;
+}
+
+section:hover {
+    border-color: var(--primary-color);
+}
+
+button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--primary-color);
+    opacity: 0.8;
+}
+
+ul {
+    list-style-type: square;
+    padding-left: 25px;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    overflow: auto;
+}
+
+th, td {
+    border: 1px solid #333333;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #e0e0e0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+}
+
+input, textarea {
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    width: 100%;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid var(--secondary-color);
+}
+
+footer {
+    text-align: center;
+    color: white;
+    background-color: var(--secondary-color);
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.highlight {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+#contact-form {
+    background-color: rgba(0, 77, 152, 0.1);
     padding: 20px;
+    border-radius: 10px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.fade-in {
+    animation: fadeIn 1.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        margin: 5px;
+        padding: 15px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    footer {
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms;
+        transition-duration: 0.01ms;
+    }
 }
